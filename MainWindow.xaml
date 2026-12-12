@@ -1,0 +1,48 @@
+﻿<Window x:Class="LabLinq.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Лабораторная LINQ" Height="650" Width="900">
+
+    <!-- Grid — сетка. Здесь: 2 строки. Верхняя — панель управления, нижняя — результаты -->
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="Количество строк (N): " VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtN" Width="120" Text="100000" Margin="5,0"/>
+            <Button Content="Сгенерировать и запустить"
+                    Click="BtnRun_Click"
+                    Padding="10,5"/>
+        </StackPanel>
+
+        <!-- Нижняя часть: два столбца — LINQ и PLINQ -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Левая часть -->
+            <GroupBox Header="Обычный LINQ" Grid.Column="0" Margin="5">
+                <ScrollViewer>
+                    <TextBlock x:Name="TxtLinqResult"
+                               TextWrapping="Wrap"
+                               FontFamily="Consolas"/>
+                </ScrollViewer>
+            </GroupBox>
+
+            <!-- Правая часть -->
+            <GroupBox Header="PLINQ (параллельный)" Grid.Column="1" Margin="5">
+                <ScrollViewer>
+                    <TextBlock x:Name="TxtPlinqResult"
+                               TextWrapping="Wrap"
+                               FontFamily="Consolas"/>
+                </ScrollViewer>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</Window>
